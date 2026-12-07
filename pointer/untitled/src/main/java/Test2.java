@@ -87,6 +87,32 @@ class FourSum {
         }
         return ret;
     }
+
+    /**
+     * 最大连续1的个数 |||
+     * @param nums
+     * @param k
+     * @return
+     */
+    public int longestOnes(int[] nums, int k) {
+        int n = nums.length, count = 0, ret = 0;
+        for (int left = 0, right = 0; right < n; right++) {
+            if (nums[right] == 0) {
+                count++;
+            }
+            // 出窗口
+            while (count > k) {
+                if (nums[left++] == 0) {
+                    count--;
+                }
+            }
+            // 更新结果
+            ret = Math.max(ret, right-left+1);
+
+        }
+        return ret;
+    }
+
 }
 
 
